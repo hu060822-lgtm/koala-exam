@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>115 學年度尾熊能力測驗</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#f4bccb,#2a0f18);--paper:light-dark(#fff,#1c1719);--ink:light-dark(#1b1416,#f6ecef);--soft:light-dark(#6b565d,#c0a5ad);--rule:light-dark(#e58fa6,#7c3a4e);--omr:light-dark(#c92a56,#ff7d9f);--tint:light-dark(#fdeef2,#2f1d23);--lead:light-dark(#2e2c30,#f1e9ec);--onlead:light-dark(#fff,#1c1719);--ok:light-dark(#14713f,#74d39d);--bad:light-dark(#b3261e,#ff9a90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.75 "Noto Serif TC","Songti TC",PMingLiU,serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}
+.ui,button{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.btn{min-height:46px;padding:8px 22px;border:1.5px solid var(--ink);background:var(--paper);border-radius:4px;font-weight:700}
+.btn.go{background:var(--omr);border-color:var(--omr);color:var(--paper)}.btn:hover{filter:brightness(.95)}.btn:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--omr);outline-offset:3px}
+.sheet{background:var(--paper);max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,52px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#cover .sheet{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+#cover h1{font-size:clamp(34px,5.4vw,52px);line-height:1.15;font-weight:900;margin:6px 0 10px}
+#koala{width:100%;display:block;background:var(--tint);border:2px solid var(--omr);padding:4%}
+#koala .f{animation:fill .25s both}@keyframes fill{from{opacity:0}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:2px solid var(--ink);margin:22px 0}
+.facts div{padding:10px 0;font-size:15px;line-height:1.4}.facts b{display:block;font-size:30px;font-weight:900;line-height:1.2}
+.rules{margin:0;padding-inline-start:1.3em;font-size:15.5px;line-height:1.75}
+fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;padding:0 0 8px}
+.names{display:flex;flex-wrap:wrap;gap:8px}.names label{position:relative}
+.names input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.names span{display:block;padding:9px 13px;border:1.5px solid var(--rule);border-radius:99px;font-size:15px;line-height:1.5}
+.names input:checked+span{background:var(--lead);color:var(--onlead);border-color:var(--lead)}.names input:focus-visible+span{outline:3px solid var(--omr);outline-offset:2px}
+.start{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.snd{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}.snd input{width:20px;height:20px;accent-color:var(--omr)}
+.fine{font-size:13.5px;color:var(--soft);margin-top:14px}
+@media(max-width:820px){#cover .sheet{grid-template-columns:minmax(0,1fr)}#koala{max-width:420px;margin:auto}}
+</style>
+<main id="cover"><div class="sheet">
+ <div>
+  <p>308 岩壁群考科</p>
+  <h1>115 學年度<br>尾熊能力測驗</h1>
+  <p>範圍：2026 年 1 月 1 日至 12 月 25 日，討論區、台中區、尾熊區全部聊天紀錄。</p>
+  <div class="facts"><div><b>40 題</b>單選、多選、題組</div><div><b>100 分</b>多選答錯部分給分</div><div><b>40 分鐘</b>時間到自動收卷</div></div>
+  <ol class="rules">
+   <li>單選題每題 2 分，答錯不倒扣。</li>
+   <li>多選題每題 5 個選項：全對得滿分，錯 1 個選項得 3/5，錯 2 個得 1/5，錯 3 個以上或未作答得 0 分。</li>
+   <li>考試中切換到其他分頁會列入監考紀錄。翻 Discord 屬於作弊。</li>
+  </ol>
+  <form id="enter">
+   <fieldset><legend>選擇你的准考證</legend><div class="names ui" id="names"></div></fieldset>
+   <div class="start"><button class="btn go" id="begin">開始作答</button><label class="snd ui"><input type="checkbox" id="snd" checked>播放鐘聲</label></div>
+  </form>
+  <p class="fine">群友自製的仿考卷，與任何正式考試單位無關。</p>
+ </div>
+ <svg id="koala" viewBox="0 0 210 150" role="img" aria-label="用答案卡圓圈畫出來的無尾熊"></svg>
+</div></main>
+
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--lead);color:var(--onlead);display:flex;align-items:center;gap:10px 18px;padding:8px clamp(14px,3vw,32px)}
+#clock{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}#clock.hot{animation:beat 1s infinite}@keyframes beat{50%{opacity:.45}}
+#bar .who{font-size:14px;flex:1}#bar button{min-height:44px;padding:6px 16px;border-radius:4px;border:1.5px solid currentColor;background:none;font-weight:700}
+#say{background:var(--omr);color:var(--paper);text-align:center;padding:10px 16px;font-weight:700}
+#desk{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 292px;align-items:start}
+#desk .sheet{min-height:calc(100vh - 60px);max-width:none;margin:0}
+.part{border-block:2px solid var(--ink);padding:9px 0;margin-bottom:24px;font-size:15.5px;line-height:1.6}.part b{font-size:18px}
+.pass{border:1.5px solid var(--ink);padding:16px 20px;margin-bottom:24px;font-size:16.5px}.pass h3{font-size:17px}
+#q{font-size:18.5px;line-height:1.85;white-space:pre-line}#q .n{font-weight:900}
+.opts{display:grid;gap:4px;margin:20px 0 28px}
+.opt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;text-align:start;width:100%;min-height:50px;border:0;background:none;padding:6px 8px 6px 0;font:inherit;line-height:1.6;border-radius:6px}
+@media(hover:hover){.opt:hover{background:var(--tint)}}
+.bub{width:40px;height:26px;border:2px solid var(--omr);border-radius:50%;color:var(--omr);display:grid;place-items:center;font:700 14px/1 "Noto Sans TC",sans-serif;transition:background .12s}
+[aria-checked=true] .bub{background:var(--lead);border-color:var(--lead);color:var(--lead)}
+.move{display:flex;flex-wrap:wrap;gap:10px}.move .flag{margin-inline-start:auto}.flag[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#card{position:sticky;top:60px;background:var(--tint);border-inline-start:2px solid var(--omr);padding:20px 18px;height:calc(100vh - 60px);overflow:auto}
+#card h2{font-size:18px;color:var(--omr)}#card p{font-size:14px;line-height:1.5;margin:2px 0 12px}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:16px}
+#grid button{height:44px;padding:0;border:1.5px solid var(--rule);background:var(--paper);border-radius:4px;font-size:15px;font-weight:700;position:relative}
+#grid .on{background:var(--lead);color:var(--onlead);border-color:var(--lead)}#grid .cur{outline:3px solid var(--omr);outline-offset:1px}
+#grid .mk::after{content:"?";position:absolute;top:-5px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--omr);color:var(--paper);font-size:13px;line-height:18px}
+#card .btn{width:100%}#card .shut,#open{display:none}
+dialog{border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:26px;max-width:min(420px,calc(100vw - 32px))}dialog::backdrop{background:#1b1416b0}dialog h2{font-size:24px;line-height:1.3;margin-bottom:8px}dialog div{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:900px){#desk{grid-template-columns:minmax(0,1fr)}#open{display:block}#bar .who{display:none}#clock{flex:1}
+#card{display:none;position:fixed;inset:0;top:0;height:auto;z-index:9;border:0}#card.up{display:block}#card .shut{display:block;margin-top:10px}}
+</style>
+<main id="exam" hidden>
+ <div id="bar" class="ui"><span id="clock" role="timer">40:00</span><span class="who" id="who"></span><button id="open">答案卡</button><button id="hand">交卷</button></div>
+ <div id="say" class="ui" role="status" hidden></div>
+ <div id="desk">
+  <section class="sheet" id="page"><div class="part" id="part"></div><div class="pass" id="pass"></div><p id="q" tabindex="-1"></p><div class="opts" id="opts"></div>
+   <div class="move"><button class="btn" id="prev">上一題</button><button class="btn" id="next">下一題</button><button class="btn flag" id="flag" aria-pressed="false">標記不確定</button></div></section>
+  <aside id="card" class="ui"><h2>答案卡</h2><p id="done"></p><div id="grid"></div><button class="btn go" id="hand2">交卷</button><button class="btn shut" id="shut">回到題目</button></aside>
+ </div>
+</main>
+<dialog id="ask" aria-labelledby="askh"><h2 id="askh">確定交卷？</h2><p id="askp"></p><div><button class="btn go" id="yes">交卷看成績</button><button class="btn" id="no">繼續作答</button></div></dialog>
+
+<style>
+#rep .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,52px);align-items:center;border:2px solid var(--omr);background:var(--tint);padding:clamp(18px,3.5vw,40px)}
+#rep h1{font-size:clamp(28px,4vw,38px);line-height:1.25;font-weight:900}
+#pts{font-size:clamp(84px,14vw,148px);line-height:1;font-weight:900;color:var(--omr);font-variant-numeric:tabular-nums}#pts small{font-size:24px;color:var(--ink)}
+#title{font-size:22px;font-weight:700;margin-top:6px}
+.secs{display:grid;gap:14px;font:15.5px/1.5 "Noto Sans TC",sans-serif}.secs p{display:flex;justify-content:space-between;gap:12px}.secs .t{height:12px;background:var(--paper);border:1px solid var(--rule)}.secs .t i{display:block;height:100%;background:var(--omr)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 44px}
+.rev{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px}.rev h2{font-size:28px;line-height:1.3}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{min-height:44px;padding:6px 14px;border:1.5px solid var(--rule);border-radius:99px;background:none;font-size:15px}.seg [aria-pressed=true]{background:var(--lead);color:var(--onlead);border-color:var(--lead)}
+.it{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.it .d{font-size:26px;font-weight:900;line-height:1.2}.it .d small{display:block;font:14px/1.6 "Noto Sans TC",sans-serif;color:var(--soft)}
+.it h3{font-size:17.5px;font-weight:700;line-height:1.75;white-space:pre-line}.it ul{list-style:none;margin:10px 0;padding:0;font-size:16px}
+.it li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:4px;padding:2px 0;color:var(--soft)}.it li.r{color:var(--ok);font-weight:700}.it li.w{color:var(--bad)}.it li em{font:13.5px/1.9 "Noto Sans TC",sans-serif}
+.it .why{background:var(--tint);padding:12px 16px;font-size:16px}
+@media(max-width:700px){#rep .top{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:minmax(0,1fr);gap:8px}.it .d{display:flex;gap:10px;align-items:baseline}}
+</style>
+<main id="rep" hidden><div class="sheet">
+ <div class="top"><div><h1 id="rn"></h1><div id="pts"></div><p id="title"></p></div><div class="secs" id="secs"></div></div>
+ <div class="acts"><button class="btn go" id="copy">複製成績貼到 Discord</button><button class="btn" id="again">重考一次</button></div>
+ <div class="rev"><h2>詳解與 2026 回顧</h2><div class="seg ui" id="seg"></div></div>
+ <div id="list"></div>
+</div></main>
+
+<script>
+{
+const T='討論區',C='台中區',K='尾熊區';
+/* 每題：t 單選/多選, p 配分, q 題幹, o 選項, a 正解索引, d 日期, c 頻道, e 解析, g 題組 */
+const S=(q,o,a,d,c,e,g,p=2)=>({t:1,p,q,o,a:[a],d,c,e,g}),M=(q,o,a,d,c,e,g,p=3)=>({t:2,p,q,o,a:[...a].map(x=>'ABCDE'.indexOf(x)),d,c,e,g});
+const G=[
+['清晨的宜蘭列車','1 月 12 日晚上，負責訂票的三尾屎宣布隔天 7:25 在火車站集合，還請大家「可以盡量早到，因為我可能會通宵」。1 月 13 日早上，六個人搭上 7:43 的火車。沒有同車的一尾屎則自己前往，途中在群組問：「你們到哪」。'],
+['五月二日搬家局','七尾熊租約到期，召集大家到東海別墅幫忙搬家。當天中午，二尾熊與六尾熊先到，三尾屎一行人還在路上。通知遲到之後，三尾屎提議：「好啦等等請你喝紅牛」，七尾熊立刻回他：「我不要」。'],
+['八月二十二日，台北','二尾熊生日這天，一行人在台北的活動現場。六尾熊為了等兩點換卡而脫隊，其他人已經離場，在外面的綠地等他，三尾屎還嗆他「我打賭你找不到我們」。\n晚上大家去吃涮乃葉。在涮乃葉上班的李尾熊沒辦法到場，改在群組遠端指導，被封為「情報員」與「涮乃葉封弊者」。'],
+['一個名字的誕生','十二月初，一位成員在屎徒刑傳的更新公告底下回報自己腹痛。接下來幾天，群組一邊關心病情，一邊替他改名。他現在的暱稱「無闌尾熊」就是這樣來的。']];
+const Q=[
+S('一月，二尾熊去續約中華電信網路，回來後悲憤發文，宣稱自己「被強制套上」某項服務三個月。這項服務是什麼？',['防毒軟體','來電答鈴','色情守門員','MOD 兒童頻道'],2,'1/7',T,'色情守門員。三尾屎安慰他：「還好色情守門員不擋水伊布」。'),
+S('二月某天傍晚，一尾屎的網路出事，他在群組交代原因，後面還附上三個小丑。原因是什麼？',['貓咬斷電線','忘記繳網路費','筆電自動更新','爸爸踢到網路線'],3,'2/6',T,'「我爸踢到網路線🤡🤡🤡」。無闌尾熊：「aRE U OK」。'),
+S('二月，三尾屎吃鬆餅大早餐時發現沒有醬，破防宣布「我只能沾醬油和山葵了」。約半小時後他帶來一個「好消息」。這個好消息是？',['找到楓糖漿','還有糖醋醬','決定改沾紅酒','決定改吃麥當勞'],1,'2/9',T,'「好消息，我還有糖醋醬」。二尾熊的評語：「你唐吧」。沾紅酒是二尾熊先前出的主意。'),
+S('二月，二尾熊在旗津跟泰國人喝 shot，得意地列出自己喝過的四種酒。三分鐘後他發現其中兩種根本是同一種。是哪兩種？',['塔ㄎㄧ拉與龍舌蘭','Whiskey 與 Rum','龍舌蘭與 Rum','塔ㄎㄧ拉與 Whiskey'],0,'2/9',T,'「等一下我發現塔ㄎㄧ拉就是龍舌蘭」。他想講的其實是 Vodka，最後自承「我可能有點醉」。'),
+S('3 月 17 日，二尾熊宣布「今天是最悲傷的一天」，並說生活將在四月十六號之後失去顏色。七尾熊追問了好幾輪，才問出真正的原因。原因是什麼？',['生理學被當','楊牧文學獎落選','女僕咖啡店倒閉','霄派要暫時整修'],3,'3/17',T,'「霄派要暫時整修了」「我失去了一切」。三尾屎一開始猜他失去的是睡眠。'),
+S('三月，二尾熊的一份課堂心得被打上問號，因為他在裡面亂塞了某個東西。他事後的反省是「以後的心得都塞」。他塞的是什麼？',['初音未來','岩石巨人','海水淨化器','水伊布'],1,'3/23',T,'岩石巨人。四尾熊和三尾屎的回應跟老師一樣，都是一個問號。'),
+S('三月，二尾熊貼出一句英文，得到 13 個表情回應：\n“Tensor Gradually Brighten.”\n請以中文諧音與字義合併判讀，這句話是在玩哪一首歌的梗？',['〈怪獣の花唄〉','〈宵の余、良い〉','〈島嶼天光〉','〈HOT LIMIT〉'],2,'3/19',T,'Tensor 是「天色」，後面兩個字照意思翻。兩天前三尾屎才叫心情低落的二尾熊去唱這首歌，之後他連在早餐店都聽到。'),
+S('清明連假，西部下大暴雨，七尾熊描述自己那邊的天氣：「我這邊＿＿＿」。沒想到引來眾人輪番回覆「我不喜歡你開黃腔」，逼得他道歉。空格應填入？',['毛毛雨','濕濕的','雨很大','快乾了'],0,'4/4',T,'毛毛雨。他道歉完才反應過來：「話說我哪裡開黃腔了，還請示下」，結果換來二尾熊一長篇解說。'),
+S('4 月 18 日，二尾熊下午發文說自己脫離了，晚上卻又說「我又進去了」。他當天在走什麼？',['校園路跑','白沙屯媽祖進香','轉盤走路','一中街僕咖巡禮'],1,'4/18',T,'「各位，我在走白沙屯」，四分鐘後「各位，我脫離了」，三小時後又回去。三尾屎提醒他：「你搞不好會遇到我爸」。'),
+S('五月，二尾熊發表新調酒，配方是威士忌 30、雪碧 60，加上檸檬冰角。這杯酒的名字是什麼？',['屍體復甦者二號','東京冰茶','法蘭西斯亞伯特伯爵','威威檬檬去滑雪'],3,'5/17',T,'威威檬檬去滑雪。另外三個也都是二尾熊今年在群裡提過的酒名。'),
+S('五月，無闌尾熊回報「蒼蠅在我的鼻子裡面待了 5 sec」，並感嘆：「這就是＿＿嗎」。二尾熊安慰他：「至少甜的」。空格應填入哪個地名？',['高雄','桃園','台南','台東'],2,'5/22',T,'台南。無闌尾熊最後同意：「老甜了」。'),
+S('五月，一尾屎悲憤宣布：18 個月、582 張發票，中 0 張。假設每張發票的中獎機率都是 0.3%，且互相獨立，則 582 張全部沒中的機率最接近下列何者？（log 0.997 ≈ −0.0013）',['3%','17%','45%','83%'],1,'5/25',T,'0.997 的 582 次方，取 log 約為 −0.757，還原後約 0.17。同一天七尾熊中了四張五百，呵呵。'),
+S('六月某晚，二尾熊貼圖感嘆「我也有這天」。他遇到了什麼事？',['叫 Uber 叫到 Uber Eats','搭公車坐到總站','考卷忘記寫名字','被早餐店老闆叫弟弟'],0,'6/12',T,'「叫 uber 叫到 uber eat」。五月他也叫過一次車，來的是一台七人座。'),
+S('六月底，二尾熊夢到自己變成館長養的動物，館長還帶食物來探望他。他變成了什麼？館長帶了什麼？',['柴犬，麥當勞','水豚，涮乃葉','鯊魚，池上便當','山羌，八方雲集'],3,'6/30',T,'「夢到變成館長中山羌，然後館長拿八方雲集來探望我，什麼怪夢」。早上 8 點半發文時，七尾熊還沒睡。'),
+S('七月，無闌尾熊發文：「北捷遇到＿＿＿，不過是阿嬤拿一袋橘子撞人與大吼大叫版本。」依文意，空格應填入哪部作品？',['魯迅的〈孔乙己〉','朱自清的〈背影〉','陶淵明的〈桃花源記〉','琦君的〈髻〉'],1,'7/22',T,'原文是「朱自清的背影」。買橘子的從父親換成阿嬤，溫情也換成了衝撞。'),
+S('八月，三尾屎沉迷增量遊戲，搭四小時火車時回報：「我的＿＿＿跟我的時間一起膨脹了」，並自稱自爆怪。空格應填入？',['便當','肚子','行動電源','票價'],2,'8/15',T,'行動電源。這趟車上他還看了二尾熊推薦的《Solanin》，結論是「看哭我了」。'),
+S('九月，二尾熊上台報告病理切片，教授當場問他：「你上來搞笑的嗎」。他講錯了什麼？',['心肌切片的內外方向','把心臟講成肝臟','把狗講成貓','染色方法'],0,'9/16',T,'心肌切片的內外方向。同一天早上他還眼睜睜看著公車從面前開走，那句話拿了 7 個表情回應。'),
+S('九月底，三尾屎貼圖並表示「超好笑」，因為負一尾熊把家裡的某樣東西扭斷了。一尾屎評為「力大磚非」。被扭斷的是什麼？',['門把','水龍頭','瓶蓋','電風扇'],3,'9/29',T,'電風扇。五分鐘後一尾屎就給出了「力大磚非」這四個字。'),
+S('十月某晚，七尾熊逐一呼叫大家進語音。他對六尾熊說 come in，對無闌尾熊說 come out and come in，對二尾熊則以諧音稱呼他為某種香料，害他問「Why me is ＿＿＿」。這種香料是？',['八角','小茴香','迷迭香','肉桂'],1,'10/2',T,'Cumin，小茴香。後來演變成香料教學，七尾熊還整理出「小中大茴香」的數列。'),
+S('十月，二尾熊貼圖宣布，某款遊戲「擊敗一眾二遊獲得今年最佳手遊」。這款遊戲是？',['Fireboy & Watergirl','反物質維度','會說話的湯姆貓','原神'],2,'10/28',T,'會說話的湯姆貓。'),
+S('十一月，一尾屎宣布「我連 5% 的小考都沒去」，三尾屎稱讚這是「強者的餘裕」。十分鐘後，一尾屎補充了真正的原因。是什麼？',['在睡覺','在吃麥當勞','在打三角洲','單純不知道有這件事'],3,'11/18',T,'「單純不知道有這件事」。吃麥當勞是前一天翹課的事，那次他說「真的好快樂」。'),
+S('十二月，三尾屎夢到自己去買生魚片，結果老闆給了他什麼？',['超大苦瓜','豬肉水餃','半公斤牛肉','一袋橘子'],0,'12/14',T,'「我昨天夢到我買生魚片結果老闆給我超大苦瓜」。夢的解析目前從缺。'),
+
+M('4 月 30 日，二尾熊貼出「尾熊友情問題第三彈」。大家填完後用同音字接龍回報。下列「成員與回報」的配對，哪些正確？',['七尾熊：以填','一尾屎：以舔','三尾屎：以甜','無闌尾熊：以恬','六尾熊：以田'],'ABCD','4/30',K,'六尾熊很正經地打了「以填」。無闌尾熊最晚交，因為他「5 天沒有讀這個群組的訊息了」。'),
+M('二尾熊與早餐店的關係十分坎坷。下列哪些事件真的發生過？',['點培根蛋餅，送來原味蛋餅','點巧克力吐司，來了花生醬吐司','點大冰奶，來了熱豆漿','整間店只有他一個客人時，店裡播起〈島嶼天光〉','早餐店沒開，學生證又忘了帶'],'ABDE','1–5 月',T,'日期依序是 1/31、5/8、4/2、3/2。店裡播歌那次，四尾熊問有沒有「全店起立合唱」。'),
+M('3 月 27 日是「僕咖熊男會」。下列敘述哪些正確？',['七尾熊遲到的理由是「公車很塞」','四尾熊最後也進店坐了一下','三尾屎建議四尾熊用 Strava 記錄散步','店內傳出「指揮官繃不住」的回報','四尾熊事前已經探過路'],'ACDE','3/27',C,'四尾熊人就在附近，探過路，也期待別人分享，但叫他進去時只回了一個字：「別」。然後就去散步了。'),
+M('11 月 29 日，群組開啟「潛伏模式」，AI 會冒充成員發言。下列哪些訊息其實是 AI 說的？',['三尾屎：「我也要玩 Apex」','一尾屎：「剛剛咖啡濃到爆破吧」','二尾熊：「台北台北台北 我的家」','二尾熊：「回台北吧」','三尾屎：「投票吧」'],'BDE','11/29',T,'三則 AI 發言當時都沒有人發現。李尾熊懷疑過「我也要玩 Apex」看起來好像 AI，那句卻是真人。'),
+M('七尾熊今年在討論區反覆宣布戒酒。下列哪些日期，他本人發表過戒酒宣言？',['2 月 14 日','9 月 26 日','9 月 29 日','10 月 13 日','12 月 16 日'],'BCD','9–10 月',T,'9/26「我現在開始戒酒」，三天後同一句再說一次，還說「我有信心可以撐 72 小時」；10/13「我戒酒了」。12/16 是大家在問牧瀨他到底說過幾次。'),
+M('下列「說話者與名言」的配對，哪些正確？',['一尾屎：「面談準備超多結果教授只問我有沒有投資過」','七尾熊：「努力睡過的人都是強大的」','四尾熊：「睡覺 弱者行為」','無闌尾熊：「無人與我戰到最後」','三尾屎：「保底 10 分上看 14」'],'ABD','全年',T,'「睡覺 弱者行為」和「保底 10 分上看 14」都是一尾屎說的。七尾熊那句，是在清晨 6 點 41 分勸人睡覺時講的。'),
+M('關於七尾熊的 2026 年，下列敘述哪些正確？',['五月宣布自己正式突破 72 公斤','八月揚言要去負一尾熊家送他一顆花椰菜','七夕當天在群組「為本群站崗，為清純打卡」','十月自稱美食達人，推薦台中宵夜','九月成為第一個徹底結束《反物質維度》的人'],'ABC','全年',T,'十月被問宵夜時，他說的是「我不是美食達人」。結束反物質維度的是三尾屎。花椰菜是為了逼負一尾熊出席 9/11 的聚餐。'),
+M('關於二尾熊的 2026 年，下列敘述哪些正確？',['把手機訊息通知聲換成館長伯母','覺得通識課老師長得像馬英九混血李四川','一大早先 shot 兩杯早餐店奶茶','說 Vaundy 演唱會全部都是橘色，看起來很洋流','自稱只能畫火柴人和消化激素分泌結構圖'],'ABCDE','全年',T,'全部正確。學測真的會出這種題目，請相信自己。'),
+M('7 月 21 日的某局「誰是臥底」，描述包括「我會駕駛」「有複數個輪胎」和「建材王哥」。根據公布結果後的對話，下列敘述哪些正確？',['二尾熊和四尾熊拿到的詞是特斯拉','三尾屎拿到的詞是 Ubike','無闌尾熊拿到白板，「建材王哥」是硬掰的','一尾屎拿到的詞是 Gogoro','大家問土地公誰是臥底，它回答三尾熊'],'ABC','7/21',T,'一尾屎拿到的是「???」，連自己的身分都看不懂。土地公點名的是無尾熊，本人嚇到：「靠腰，這麼準喔，我是白板」。'),
+M('關於 2026 年 12 月，下列敘述哪些正確？',['跨年吃到飽的投票由涮乃葉勝出','二尾熊回報年初的 DECO*27 聽眾目標「超額達標」','李尾熊勇敢答應要去女僕咖啡','一尾屎以為老師會出考古題，結果出巨難','三尾屎感嘆「我身陷囹圄」'],'ABD','12 月',T+'、'+K,'李尾熊的回答是「我不敢」。說「我身陷囹圄」的是七尾熊，二尾熊問他：「我要幫你保釋嗎」。'),
+
+S('一尾屎問「你們到哪」時，火車其實快到花蓮的鳳林。二尾熊第一時間回了什麼？',['蘿莉東','鳳梨','鳳凰','到你心裡'],1,'1/13',K,'先回「鳳梨」，再更正「鳳林」。「蘿莉東」是他前一晚對目的地羅東的稱呼，拿了 5 個表情回應。',0,3),
+S('三尾屎這次堅持買實體票，七尾熊驚訝地說「這麼 old fashion 喔」。三尾屎用哪四個字回答？',['儀式感啦','手機沒電','老派浪漫','比較便宜'],2,'1/10',K,'「老派浪漫👍」。',0,3),
+S('七尾熊拒絕紅牛之後，指定要喝什麼？',['養樂多','麥香紅茶','苦艾酒','白象蘋果汁'],0,'5/2',C,'「我要養樂多」。後來他發票中獎請客，端出來的也是養樂多。',1,3),
+M('關於這次搬家局前後，下列敘述哪些正確？',['二尾熊在群組轉播「王子齊現在很生氣，他在摔東西」','七尾熊對此的回應是「我沒有」','三尾屎一行人遲到的說法是沒趕上公車','無闌尾熊特地從桃園趕來幫忙','隔天二尾熊說自己身上只剩 27 塊'],'ABCE','5/2–5/3',C,'無闌尾熊早在四月就表態：「就算沒要幹嘛我也不會到」。二尾熊看穿遲到的真相：「就叫你們不要睡到 12 點」。',1,4),
+S('為了捉弄脫隊的六尾熊，二尾熊謊稱大家在哪裡？',['蝦皮店到店','徐匯中學','台中','淡水'],3,'8/22',T,'「我們在淡水啦哈哈」。之後還說他「躲在吸煙區不好喔」。六尾熊最後放棄：「你們先回去好了，我還要一下」。',2,3),
+S('李尾熊爆料，涮乃葉表面上有九種湯，其實有第十種。第十種湯藏在哪裡？',['兒童菜單','壽星專屬券','和牛的單子上','結帳櫃檯'],2,'8/22',T,'「在和牛的單子上，不點和牛餐的話要加錢」。他傳授的泡菜加起司醬，三尾屎試過後說「意外的很搭」。',2,3),
+S('他半夜說「此番等待決定我的闌尾去留」，一分鐘後，誰率先打出「闌尾熊」三個字？',['二尾熊','三尾屎','一尾屎','李尾熊'],1,'12/5',K,'三尾屎，00:04。中午確定要開刀時，本人宣布：「真正的闌尾熊登場」。',3,3),
+M('關於這段病程，下列敘述哪些正確？',['12 月 4 日晚上，他先回報「目前可能盲腸炎」','手術當天他就出院了','他把術後嘔吐的自己比作寇格魔','他分享切下來的照片後，二尾熊稱它「調皮小盲腸」','「無闌尾熊」由二尾熊在確定開刀後打出，本人回「還真是」'],'ACDE','12/4–12/7',K,'12/5 手術，12/7 早上才「準備出院」。恭喜康復。',3,4)];
+const LIM=40*60,KEY='weixiong-exam-2026-b',L='ABCDE';
+const $=i=>document.getElementById(i),fmt=n=>String(+n.toFixed(1)),mm=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const fresh=()=>({v:2,ph:0,name:'',cur:0,ans:Q.map(()=>[]),fl:[],end:0,used:0,out:0,away:0,snd:true,why:''});
+let st=fresh(),tick,sayT,mode='all',ord='n',hidAt=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* 封面 */
+const HALF=['.####......','######.####','##..#######','##..#######','###########','.##########','..######...','..##..#.###','..##..#.###','..#####.###','..#####.###','...#####...','...########','....#######','......#####'];
+$('koala').innerHTML=HALF.map((r,y)=>{const row=r+[...r].slice(0,10).reverse().join('');return [...row].map((c,x)=>{const cx=x*10+5,cy=y*10+5;return `<ellipse cx="${cx}" cy="${cy}" rx="4.3" ry="3.3" fill="none" stroke="var(--omr)" stroke-width=".6"/>`+(c=='#'?`<ellipse class="f" style="animation-delay:${(x*7+y*23)%60*18}ms" cx="${cx}" cy="${cy}" rx="4.3" ry="3.3" fill="var(--lead)"/>`:`<text x="${cx}" y="${cy+1.4}" font-size="4" text-anchor="middle" fill="var(--omr)" font-family="sans-serif">${L[(x+y)%5]}</text>`)}).join('')}).join('');
+$('names').innerHTML=['負一尾熊','無闌尾熊','一尾屎','二尾熊','三尾屎','四尾熊','六尾熊','七尾熊','李尾熊','山勞贖','旁聽生'].map((n,i)=>`<label><input type="radio" name="nm" id="nm${i}" value="${n}" required><span>${n}</span></label>`).join('');
+
+/* 鐘聲 */
+let ac;
+function bell(seq,gap=.55,len=1.6){if(!st.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();seq.forEach((f,i)=>{const t=ac.currentTime+.05+i*gap;[1,2.76].forEach((m,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(k?.03:.16,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)})})}catch(e){}}
+const CHIME=[330,262,294,196,196,294,330,262];
+
+function say(t,ms=6000){$('say').textContent=t;$('say').hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>$('say').hidden=true,ms)}
+function show(){['cover','exam','rep'].forEach((x,i)=>$(x).hidden=i!=st.ph)}
+
+/* 考試 */
+const part=i=>i<22?['第壹部分、單選題','第 1 至 22 題，每題 2 分，共 44 分。每題只有一個正確選項。']:i<32?['第貳部分、多選題','第 23 至 32 題，每題 3 分，共 30 分。每題至少有一個正確選項。']:['第參部分、情境題組','第 33 至 40 題，共 26 分。單選每題 3 分，多選每題 4 分。'];
+function draw(focus){
+ const i=st.cur,q=Q[i],p=part(i);
+ $('part').innerHTML=`<b>${p[0]}</b><br>${p[1]}`;
+ const g=q.g!=null&&G[q.g];$('pass').hidden=!g;
+ if(g){const ns=Q.map((x,k)=>x.g===q.g?k+1:0).filter(Boolean);$('pass').innerHTML=`<h3>${ns[0]}–${ns.at(-1)} 為題組：${g[0]}</h3><p style="white-space:pre-line">${g[1]}</p>`}
+ $('q').innerHTML=`<span class="n">${i+1}.</span> ${q.q}（${q.t==1?'單選':'多選'}，${q.p} 分）`;
+ $('opts').setAttribute('role',q.t==1?'radiogroup':'group');
+ $('opts').innerHTML=q.o.map((o,k)=>`<button class="opt" role="${q.t==1?'radio':'checkbox'}" data-k="${k}" aria-checked="${st.ans[i].includes(k)}"><span class="bub">${L[k]}</span><span>${o}</span></button>`).join('');
+ $('prev').disabled=!i;$('next').textContent=i==39?'檢查並交卷':'下一題';
+ $('flag').setAttribute('aria-pressed',st.fl.includes(i));grid();
+ if(focus){scrollTo(0,0);$('q').focus({preventScroll:true})}
+}
+function grid(){
+ $('grid').innerHTML=Q.map((_,k)=>`<button data-k="${k}" class="${st.ans[k].length?'on':''} ${k==st.cur?'cur':''} ${st.fl.includes(k)?'mk':''}" aria-label="第 ${k+1} 題${st.ans[k].length?'，已作答':'，未作答'}${st.fl.includes(k)?'，不確定':''}">${k+1}</button>`).join('');
+ $('done').textContent=`已作答 ${st.ans.filter(a=>a.length).length} / 40，不確定 ${st.fl.length} 題`;
+}
+function pick(k){const q=Q[st.cur];if(k>=q.o.length)return;let a=st.ans[st.cur];
+ a=q.t==1?(a[0]===k?[]:[k]):a.includes(k)?a.filter(x=>x!=k):[...a,k].sort();st.ans[st.cur]=a;
+ [...$('opts').children].forEach((b,j)=>b.setAttribute('aria-checked',a.includes(j)));grid();save()}
+function go(i){st.cur=Math.max(0,Math.min(39,i));$('card').classList.remove('up');draw(true);save()}
+const left=()=>Math.max(0,Math.ceil((st.end-Date.now())/1000));
+let last=0;
+function clock(){const s=left();$('clock').textContent=mm(s);$('clock').classList.toggle('hot',s<=60);
+ if(s!=last){if(s==600)say('考試時間剩餘 10 分鐘。請檢查答案卡是否漏畫。');if(s==300)say('考試時間剩餘 5 分鐘。');if(s==60){say('最後 1 分鐘。',8000)}if(s<=10&&s>0)bell([880],0,.12);last=s}
+ if(!s)finish('時間到，自動收卷')}
+function run(){clearInterval(tick);$('who').textContent=`考生：${st.name}`;draw();clock();tick=setInterval(clock,250)}
+function ask(){const n=st.ans.filter(a=>!a.length).length;$('card').classList.remove('up');
+ $('askp').textContent=(n?`還有 ${n} 題沒有作答。`:'40 題都已作答。')+(st.fl.length?`有 ${st.fl.length} 題標記不確定。`:'')+'交卷後不能修改答案。';$('ask').showModal()}
+function finish(why){clearInterval(tick);if(st.ph!=1)return;if($('ask').open)$('ask').close();st.used=LIM-left();st.ph=2;st.why=why||'';save();bell(CHIME);show();report();scrollTo(0,0)}
+
+$('enter').onsubmit=e=>{e.preventDefault();const n=document.querySelector('[name=nm]:checked').value,s=$('snd').checked;st=fresh();st.ph=1;st.name=n;st.snd=s;st.end=Date.now()+LIM*1000;last=0;save();show();run();scrollTo(0,0);bell(CHIME);say('考試開始，請翻開題本作答。')};
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.k)};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)};
+$('prev').onclick=()=>go(st.cur-1);$('next').onclick=()=>st.cur==39?ask():go(st.cur+1);
+$('flag').onclick=()=>{const i=st.cur;st.fl=st.fl.includes(i)?st.fl.filter(x=>x!=i):[...st.fl,i];$('flag').setAttribute('aria-pressed',st.fl.includes(i));grid();save()};
+$('open').onclick=()=>$('card').classList.add('up');$('shut').onclick=()=>$('card').classList.remove('up');
+$('hand').onclick=$('hand2').onclick=ask;$('no').onclick=()=>$('ask').close();$('yes').onclick=()=>finish();
+addEventListener('keydown',e=>{if(st.ph!=1||$('ask').open||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toUpperCase(),i=L.indexOf(k)>=0&&k.length==1?L.indexOf(k):'12345'.indexOf(k);
+ if(k.length==1&&i>=0)pick(i);else if(e.key=='ArrowRight'&&st.cur<39)go(st.cur+1);else if(e.key=='ArrowLeft')go(st.cur-1);else if(e.key=='Escape')$('card').classList.remove('up')});
+document.addEventListener('visibilitychange',()=>{if(st.ph!=1)return;if(document.hidden)hidAt=Date.now();else if(hidAt){const s=Math.round((Date.now()-hidAt)/1000);hidAt=0;if(s<1)return;st.out++;st.away+=s;save();say(`監考紀錄：你離開考場 ${s} 秒，已登記為第 ${st.out} 次。`)}});
+
+/* 成績 */
+function mark(i){const q=Q[i],a=st.ans[i];if(!a.length)return 0;if(q.t==1)return a[0]==q.a[0]?q.p:0;const w=q.o.filter((_,k)=>a.includes(k)!=q.a.includes(k)).length;return w>2?0:q.p*(5-2*w)/5}
+const sum=(a,b)=>{let s=0;for(let i=a;i<b;i++)s+=mark(i);return Math.round(s*10)/10};
+const TI=[[95,'人形聊天紀錄，建議送入國史館'],[85,'大教宗欽點史官'],[70,'偉雄 Gang 核心成員'],[55,'有在看訊息，但沒在讀'],[40,'雲尾熊'],[20,'五天沒有讀這個群組的訊息'],[0,'你是不是走錯考場']];
+function report(){
+ const s=sum(0,40),lv=Math.min(15,Math.ceil(s/100*15)),ti=TI.find(x=>s>=x[0])[1];
+ $('rn').textContent=st.name+' 成績單';$('pts').innerHTML=`${fmt(s)}<small> / 100 分</small>`;$('title').textContent=`${lv} 級分　${ti}`;
+ const full=Q.filter((q,i)=>mark(i)==q.p).length;
+ $('secs').innerHTML=[['單選題',0,22,44],['多選題',22,32,30],['情境題組',32,40,26]].map(([n,a,b,m])=>`<div><p><b>${n}</b><span>${fmt(sum(a,b))} / ${m}</span></p><div class="t"><i style="width:${sum(a,b)/m*100}%"></i></div></div>`).join('')+`<div><p><b>滿分題數</b><span>${full} / 40</span></p><p><b>作答時間</b><span>${mm(st.used)}${st.why?`（${st.why}）`:''}</span></p><p><b>監考紀錄</b><span>${st.out?`離開考場 ${st.out} 次，共 ${st.away} 秒`:'全程在場'}</span></p></div>`;
+ list();
+}
+const dk=q=>{const m=q.d.match(/^(\d+)(?:\/(\d+))?/);return m?+m[1]*100+(+m[2]||0):9999};
+function list(){
+ const btn=(k,v,t,c)=>`<button data-${k}="${v}" aria-pressed="${c==v}">${t}</button>`;
+ $('seg').innerHTML=btn('m','all','全部',mode)+btn('m','bad','只看失分',mode)+btn('o','n','依題號',ord)+btn('o','d','依日期',ord);
+ let ix=Q.map((_,i)=>i);if(mode=='bad')ix=ix.filter(i=>mark(i)<Q[i].p);if(ord=='d')ix.sort((a,b)=>dk(Q[a])-dk(Q[b])||a-b);
+ $('list').innerHTML=ix.map(i=>{const q=Q[i],a=st.ans[i];return `<article class="it"><div class="d">${q.d}<small>${q.c}<br>${fmt(mark(i))} / ${q.p} 分</small></div><div><h3>${i+1}. ${q.q}</h3><ul>${q.o.map((o,k)=>{const r=q.a.includes(k),m=a.includes(k);return `<li class="${r?'r':m?'w':''}"><span>(${L[k]})</span><span>${o}</span><em>${r&&m?'答對':r?(a.length?'正解，漏選':'正解'):m?'誤選':''}</em></li>`}).join('')}</ul><p class="why">${q.e}</p></div></article>`}).join('')||'<p style="padding:28px 0">沒有失分的題目。你就是聊天紀錄本人。</p>';
+}
+$('seg').onclick=e=>{const d=e.target.dataset;if(d.m)mode=d.m;else if(d.o)ord=d.o;else return;list()};
+$('copy').onclick=async()=>{const s=sum(0,40);let g='';Q.forEach((q,i)=>{const m=mark(i);g+=(m==q.p?'🟩':m?'🟨':'🟥')+(i%10==9?'\n':'')});
+ const t=`115 學年度尾熊能力測驗\n${st.name}　${fmt(s)} 分（${Math.min(15,Math.ceil(s/100*15))} 級分）\n${g}作答 ${mm(st.used)}，${st.out?`離開考場 ${st.out} 次`:'全程在場'}\n稱號：${TI.find(x=>s>=x[0])[1]}`;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='已複製成績'}catch(e){const x=document.createElement('textarea');x.value=t;x.rows=8;x.style.width='100%';x.setAttribute('aria-label','成績文字');$('copy').parentNode.after(x);x.select();$('copy').textContent='請手動複製下方文字'}setTimeout(()=>$('copy').textContent='複製成績貼到 Discord',3000)};
+$('again').onclick=()=>{const n=st.name,s=st.snd;st=fresh();st.name=n;st.snd=s;mode='all';save();boot();scrollTo(0,0)};
+
+function boot(){show();const r=[...document.querySelectorAll('[name=nm]')].find(x=>x.value==st.name);if(r)r.checked=true;$('snd').checked=st.snd;if(st.ph==1){if(left())run();else finish('時間到，自動收卷')}else if(st.ph==2)report()}
+const start=d=>{let o=d&&d.v==2?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.v==2&&Array.isArray(o.ans)&&o.ans.length==40)st={...fresh(),...o};boot()};
+const h=window.claude?.hot;h?.snapshot?.(()=>st);if(h?.ready)h.ready(start);else start(h?.data);
+}
+</script>
+</body></html>
